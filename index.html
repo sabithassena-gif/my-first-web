@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>የመረጃ መቀበያ ፎርም</title>
+    <style>
+        body {
+            background-color: #f0f4f8;
+            font-family: sans-serif;
+            padding: 20px;
+        }
+        .form-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        h2 {
+            color: #1a73e8;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        /* የፅሁፍ መጻፊያ ሳጥኖች ስታይል */
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: bold;
+        }
+        input[type="text"], input[type="email"], textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box; /* ሳጥኑ ከዳር እንዳይወጣ ይከላከላል */
+            font-size: 16px;
+        }
+        textarea {
+            height: 100px;
+            resize: none; /* መጠኑ እንዳይቀያየር ማድረጊያ */
+        }
+        /* የመላኪያ በተን ስታይል */
+        .submit-btn {
+            background-color: green;
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .submit-btn:hover {
+            background-color:lightblue;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>ያግኙን (Contact Us)</h2>
+        
+        <form>
+            <!-- የስም መቀበያ -->
+            <div class="input-group">
+                <label>ሙሉ ስም፦</label>
+                <input type="text" placeholder="ስምዎን እዚህ ይጻፉ..." required>
+            </div>
+
+            <!-- የኢሜይል መቀበያ -->
+            <div class="input-group">
+                <label>ኢሜይል አድራሻ፦</label>
+                <input type="email" placeholder="የኢሜይል አድራሻዎ..." required>
+            </div>
+
+            <!-- የስልክ መቀበያ -->
+            <div class="input-group">
+                <label>ስልክ ቁጥር፦</label>
+                <input type="text" placeholder="ስልክ ቁጥርዎ..." required>
+            </div>
+
+            <!-- የአስተያየት መቀበያ -->
+            <div class="input-group">
+                <label>መልዕክት፦</label>
+                <textarea placeholder="መልዕክትዎን እዚህ ያስፍሩ..."></textarea>
+            </div>
+
+            <!-- መላኪያ ቁልፍ -->
+            <button type="submit" class="submit-btn">መልዕክት ላክ</button>
+        </form>
+    </div>
+  
+         <script>
+        const form = document.querySelector('form');
+        
+        form.addEventListener('submit', function(event) {
+            event.preventDefault(); 
+            
+            // 1. ተጠቃሚው ሙሉ ስም ሳጥን ውስጥ የጻፈውን መረጃ አንብቦ 'userName' ውስጥ ማስቀመጥ
+            const userName = document.querySelector('input[type="text"]').value;
+            
+            // 2. ስሙን ከሰላምታው ጋር ቀላቅሎ ማሳየት
+            alert("እናመሰግናለን " + userName + "! መልዕክትዎ በተሳካ ሁኔታ ተልኳል::");
+        });
+    </script>
+</body>
+</html>
